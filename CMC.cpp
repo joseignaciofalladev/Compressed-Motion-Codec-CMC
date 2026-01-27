@@ -1,4 +1,4 @@
-// © 2025 - Código de referencia para TX Engine
+// © 2026 - Código de referencia para TX Engine
 //
 // Características:
 //  - Pose: N huesos, cada hueso tiene rotación (quat) y translation (vec3) opcional
@@ -629,4 +629,5 @@ int main() {
 
     cout << "\nDemo finished.\n";
     return 0;
+
 }
