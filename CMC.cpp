@@ -376,7 +376,6 @@ private:
 /* -------------------------
    Decoder (reconstruct)
    ------------------------- */
-
 class CMCDecoder {
 public:
     CMCDecoder() {}
@@ -487,7 +486,6 @@ private:
 /* -------------------------
    Utilities: RMSE / tests
    ------------------------- */
-
 double compute_rmse(const Animation& a, const Animation& b) {
     // compare only frames that exist in both and bones count equal
     if (a.frameCount() != b.frameCount() || a.boneCount() != b.boneCount()) return 1e9;
@@ -528,7 +526,6 @@ double compute_rmse(const Animation& a, const Animation& b) {
 /* -------------------------
    Demo: synthetic animation generator + encode/decode
    ------------------------- */
-
 Animation generate_synthetic_animation(size_t frames, size_t bones) {
     Animation anim;
     anim.frameRate = 30.0f;
@@ -631,3 +628,4 @@ int main() {
     return 0;
 
 }
+
