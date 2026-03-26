@@ -22,10 +22,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-/* -------------------------
-   Tipos básicos y utilidades
-   ------------------------- */
-
+// Tipos básicos y utilidades
 struct Vec3 {
     float x, y, z;
     Vec3(): x(0), y(0), z(0) {}
@@ -54,10 +51,7 @@ double vec3_distance_l2(const Vec3& a, const Vec3& b) {
     return sqrt(sqr((double)a.x-(double)b.x)+sqr((double)a.y-(double)b.y)+sqr((double)a.z-(double)b.z));
 }
 
-/* -------------------------
-   Pose / Animation container
-   ------------------------- */
-
+// Pose / Animation container
 struct Pose {
     // bones size = N
     vector<Quat> rotations; // per-bone quaternion
@@ -79,9 +73,8 @@ struct Animation {
     size_t frameCount() const { return frames.size(); }
 };
 
-/* -------------------------
+/* 
    Compressed format (simple)
-   -------------------------
 
 Layout (bytes):
 [ header ]
