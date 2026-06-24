@@ -118,10 +118,7 @@ struct CompressedAnimation {
     vector<uint8_t> headerBlob; // for simple serialization convenience
 };
 
-/* -------------------------
-   Quantization helpers
-   ------------------------- */
-
+// Quantization helpers
 struct Range4 {
     float minv[4];
     float maxv[4];
@@ -150,10 +147,7 @@ inline float i16_to_float(int16_t q, float mn, float mx) {
     return (float)(mn + t * (mx - mn));
 }
 
-/* -------------------------
-   CMC Encoder / Decoder
-   ------------------------- */
-
+// CMC Encoder / Decoder
 struct CMCConfig {
     double keyframeErrorThreshold = 0.01; // L2 error threshold for per-bone choose keyframe (tune)
     bool includeTranslations = true;
@@ -366,9 +360,7 @@ private:
     }
 };
 
-/* -------------------------
-   Decoder (reconstruct)
-   ------------------------- */
+// Decoder (reconstruct)
 class CMCDecoder {
 public:
     CMCDecoder() {}
@@ -455,11 +447,9 @@ public:
                 prevTrans = curT;
                 prevFrameIdx = frameIdx;
             }
-
             // NOTE: For intermediate frames (between keyframes) decoder leaves them as default
             // In production you'd interpolate or apply motion reconstruction (e.g., linear/slerp or NN)
         }
-
         return out;
     }
 
@@ -476,9 +466,7 @@ private:
     }
 };
 
-/* -------------------------
-   Utilities: RMSE / tests
-   ------------------------- */
+// Utilities: RMSE / tests
 double compute_rmse(const Animation& a, const Animation& b) {
     // compare only frames that exist in both and bones count equal
     if (a.frameCount() != b.frameCount() || a.boneCount() != b.boneCount()) return 1e9;
@@ -516,9 +504,7 @@ double compute_rmse(const Animation& a, const Animation& b) {
     return sqrt(sum / (double)N);
 }
 
-/* -------------------------
-   Demo: synthetic animation generator + encode/decode
-   ------------------------- */
+// Demo: synthetic animation generator + encode/decode
 Animation generate_synthetic_animation(size_t frames, size_t bones) {
     Animation anim;
     anim.frameRate = 30.0f;
